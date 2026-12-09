@@ -1,1 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المهندس احمد ابو زهره</title>
+  <!-- تحميل خطوط عربية حديثة ومتناسقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* إعدادات عامة وخلفية متدرجة دافئة وأنيقة */
+    :root {
+      --gold-soft: #f3c669;
+      --gold-deep: #c98a2e;
+      --bg-dark: #14110f;
+      --bg-warm: #241c14;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(243, 198, 105, 0.16), transparent 42%),
+        radial-gradient(circle at 15% 88%, rgba(201, 138, 46, 0.14), transparent 45%),
+        linear-gradient(155deg, #120f0d 0%, #1d1610 52%, #130f0c 100%);
+      color: #f8f4ed;
+    }
+
+    /* حركة دخول وحركة مستمرة أنيقة لعبارة "المهندس احمد ابو زهره" أعلى اليمين */
+    @keyframes badgeEntrance {
+      0% {
+        opacity: 0;
+        transform: translate3d(24px, -18px, 0) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes badgeFloatGlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        box-shadow:
+          0 6px 22px rgba(0, 0, 0, 0.35),
+          0 0 0 1px rgba(243, 198, 105, 0.28),
+          0 0 18px rgba(243, 198, 105, 0.14);
+      }
+      50% {
+        transform: translateY(-3px) rotate(-0.8deg);
+        box-shadow:
+          0 10px 28px rgba(0, 0, 0, 0.45),
+          0 0 0 1px rgba(243, 198, 105, 0.55),
+          0 0 26px rgba(243, 198, 105, 0.28);
+      }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 1;
+      }
+    }
+
+    .author-badge {
+      position: fixed;
+      top: 24px;
+      right: 28px;
+      z-index: 40;
+      font-size: clamp(0.9rem, 1.35vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 0.48rem 0.95rem;
+      border-radius: 9999px;
+      background: rgba(34, 26, 19, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(243, 198, 105, 0.34);
+      color: #fbe5b1;
+      animation:
+        badgeEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        badgeFloatGlow 3.8s ease-in-out 0.9s infinite;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background-color 0.3s ease;
+      user-select: none;
+    }
+
+    .author-badge:hover {
+      transform: translateY(-2px) scale(1.04);
+      border-color: rgba(243, 198, 105, 0.75);
+      background: rgba(52, 39, 27, 0.85);
+    }
+
+    .author-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #ffe299, #d48c2a);
+      box-shadow: 0 0 10px rgba(243, 198, 105, 0.9);
+      animation: dotPulse 2.2s ease-in-out infinite;
+    }
+
+    /* حاوية المنظور ثلاثي الأبعاد للبطاقة/الصورة */
+    .stage-3d-wrapper {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* حركة عائمة وتنفس مستمرة لجذب الانتباه */
+    @keyframes idleFloat3D {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(0, -10px, 14px) scale(1.018);
+      }
+    }
+
+    @keyframes haloSpin {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg) scale(0.98);
+      }
+      50% {
+        transform: translate(-50%, -50%) rotate(180deg) scale(1.04);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg) scale(0.98);
+      }
+    }
+
+    @keyframes sheenSweep {
+      0% {
+        transform: translateX(-160%) skewX(-22deg);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.45;
+      }
+      55% {
+        transform: translateX(180%) skewX(-22deg);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(180%) skewX(-22deg);
+        opacity: 0;
+      }
+    }
+
+    .ambient-aura {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 118%;
+      height: 112%;
+      border-radius: 2.25rem;
+      background: conic-gradient(
+        from 45deg,
+        rgba(243, 198, 105, 0.04),
+        rgba(243, 198, 105, 0.34),
+        rgba(196, 125, 42, 0.08),
+        rgba(255, 224, 150, 0.32),
+        rgba(243, 198, 105, 0.04)
+      );
+      filter: blur(22px);
+      z-index: 0;
+      pointer-events: none;
+      animation: haloSpin 14s linear infinite;
+    }
+
+    .idle-motion-shell {
+      position: relative;
+      z-index: 1;
+      animation: idleFloat3D 4.6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    /* البطاقة ثلاثية الأبعاد التي تتحرك مع المؤشر أو اللمس */
+    .card-3d {
+      position: relative;
+      width: clamp(255px, 68vw, 355px);
+      aspect-ratio: 3 / 4;
+      border-radius: 1.65rem;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(243, 198, 105, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      will-change: transform;
+      touch-action: none;
+    }
+
+    /* طبقات عمق ثلاثية الأبعاد خلف وأمام الصورة */
+    .depth-back-plate {
+      position: absolute;
+      inset: -8px;
+      border-radius: 1.9rem;
+      background: linear-gradient(145deg, rgba(243, 198, 105, 0.28), rgba(65, 42, 18, 0.65));
+      transform: translateZ(-26px);
+      border: 1px solid rgba(243, 198, 105, 0.22);
+      pointer-events: none;
+    }
+
+    .image-frame-3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.65rem;
+      overflow: hidden;
+      background: #231a12;
+      transform: translateZ(14px);
+    }
+
+    .character-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.35s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .card-3d:hover .character-img {
+      transform: scale(1.035);
+    }
+
+    /* انعكاس ضوئي متحرك فوق الصورة لإبراز البعد الثالث */
+    .sheen-layer {
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 244, 214, 0.28),
+        transparent
+      );
+      pointer-events: none;
+      animation: sheenSweep 5.2s ease-in-out infinite;
+    }
+
+    /* إضاءة تتبع حركة المؤشر/اللمس داخل البطاقة */
+    .spotlight-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.65rem;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 35%),
+        rgba(255, 236, 188, 0.26),
+        transparent 58%
+      );
+      mix-blend-mode: screen;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    /* إطار أمامي خفيف بعمق إضافي */
+    .front-rim-3d {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.65rem;
+      border: 1.5px solid rgba(255, 226, 153, 0.38);
+      transform: translateZ(26px);
+      pointer-events: none;
+      box-shadow: inset 0 0 24px rgba(243, 198, 105, 0.14);
+    }
+
+    /* زر "يبدا" */
+    @keyframes btnPulseRing {
+      0% {
+        box-shadow:
+          0 12px 28px rgba(212, 140, 42, 0.35),
+          0 0 0 0 rgba(243, 198, 105, 0.45);
+      }
+      70% {
+        box-shadow:
+          0 14px 32px rgba(212, 140, 42, 0.45),
+          0 0 0 14px rgba(243, 198, 105, 0);
+      }
+      100% {
+        box-shadow:
+          0 12px 28px rgba(212, 140, 42, 0.35),
+          0 0 0 0 rgba(243, 198, 105, 0);
+      }
+    }
+
+    .start-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 0.85rem 2.9rem;
+      border-radius: 9999px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #1c130a;
+      background: linear-gradient(135deg, #ffe39e 0%, #e5a945 52%, #c88222 100%);
+      border: 1px solid rgba(255, 245, 214, 0.65);
+      cursor: pointer;
+      animation: btnPulseRing 2.6s infinite;
+      transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.25s ease;
+    }
+
+    .start-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+      );
+      transition: left 0.55s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      filter: brightness(1.06);
+    }
+
+    .start-btn:hover::before {
+      left: 140%;
+    }
+
+    .start-btn:active {
+      transform: translateY(0px) scale(0.97);
+    }
+
+    /* طبقة الانيميشن الانتقالي عند الضغط على "يبدا" */
+    .transition-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .transition-orb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffe6a6 0%, #dfa03c 48%, #16110d 100%);
+      transform: scale(0);
+      opacity: 0;
+      transition:
+        transform 0.75s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.55s ease;
+    }
+
+    .transition-curtain.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .transition-curtain.active .transition-orb {
+      transform: scale(140);
+      opacity: 1;
+    }
+
+    .transition-curtain.fade-out .transition-orb {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    /* الصفحة الجديدة الفارغة (بدون محتوى) */
+    .empty-new-page {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      width: 100%;
+      height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(243, 198, 105, 0.06), transparent 60%),
+        #120f0c;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .empty-new-page.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    /* زر عودة صغير للغاية وهادئ للرجوع للواجهة الأولى عند الرغبة */
+    .tiny-reset-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 22px;
+      z-index: 35;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      color: rgba(251, 229, 177, 0.65);
+      background: rgba(28, 21, 15, 0.55);
+      border: 1px solid rgba(243, 198, 105, 0.2);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tiny-reset-btn:hover {
+      color: #fbe5b1;
+      border-color: rgba(243, 198, 105, 0.55);
+      background: rgba(45, 34, 24, 0.8);
+    }
+
+    /* إخفاء الواجهة الأمامية بسلاسة */
+    .front-view {
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .front-view.leaving {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- العنوان الثابت أعلى اليمين بحجم صغير نسبياً وحركة مستمرة -->
+  <header class="author-badge flex items-center gap-2" aria-label="اسم المهندس">
+    <span class="author-dot" aria-hidden="true"></span>
+    <span>المهندس احمد ابو زهره</span>
+  </header>
+
+  <!-- الواجهة الأمامية للموقع -->
+  <main
+    id="frontView"
+    class="front-view relative z-10 min-h-dvh w-full flex flex-col items-center justify-center px-4 pt-16 pb-10 gap-8"
+  >
+    <!-- عرض الصورة ثلاثية الأبعاد التفاعلية -->
+    <section class="stage-3d-wrapper" aria-label="عرض ثلاثي الأبعاد">
+      <div class="ambient-aura"></div>
+
+      <div class="idle-motion-shell">
+        <div id="card3d" class="card-3d" role="img" aria-label="صورة ثلاثية الأبعاد">
+          <!-- طبقة خلفية بعمق ثلاثي الأبعاد -->
+          <div class="depth-back-plate"></div>
+
+          <!-- إطار الصورة الأساسي -->
+          <div class="image-frame-3d">
+            <img
+              id="characterImage"
+              src="110955.jpg"
+              alt="المهندس احمد ابو زهره - توكلنا على الله"
+              class="character-img"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x800/2a1f15/f3c669?text=5821022777920655578.jpg';"
+            />
+            <div class="sheen-layer"></div>
+            <div id="spotlightLayer" class="spotlight-layer"></div>
+          </div>
+
+          <!-- حافة أمامية تمنح إحساساً بالعمق -->
+          <div class="front-rim-3d"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- زر "يبدا" أسفل الصورة -->
+    <div class="flex items-center justify-center">
+      <button
+        id="startBtn"
+        type="button"
+        class="start-btn"
+        aria-label="يبدا"
+      >
+        يبدا
+      </button>
+    </div>
+  </main>
+
+  <!-- انيميشن الانتقال عند الضغط على زر "يبدا" -->
+  <div id="transitionCurtain" class="transition-curtain" aria-hidden="true">
+    <div id="transitionOrb" class="transition-orb"></div>
+  </div>
+
+  <!-- الصفحة الجديدة الفارغة (لا يوجد بها أي محتوى) -->
+  <section
+    id="emptyNewPage"
+    class="empty-new-page"
+    aria-label="صفحة جديدة فارغة"
+  >
+    <button
+      id="backBtn"
+      type="button"
+      class="tiny-reset-btn"
+      aria-label="رجوع للواجهة"
+    >
+      رجوع
+    </button>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const card3d = document.getElementById('card3d');
+      const spotlightLayer = document.getElementById('spotlightLayer');
+      const startBtn = document.getElementById('startBtn');
+      const frontView = document.getElementById('frontView');
+      const transitionCurtain = document.getElementById('transitionCurtain');
+      const emptyNewPage = document.getElementById('emptyNewPage');
+      const backBtn = document.getElementById('backBtn');
+
+      let isTransitioning = false;
+
+      /**
+       * تحديث الميلان ثلاثي الأبعاد (rotateX / rotateY) وإضاءة السطح بناءً على إحداثيات المؤشر أو اللمس
+       */
+      function applyTiltFromPoint(clientX, clientY) {
+        if (!card3d || isTransitioning) return;
+
+        try {
+          const rect = card3d.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+
+          // حساب موقع المؤشر كنسبة بين -0.5 و +0.5
+          const xRatio = (clientX - rect.left) / rect.width - 0.5;
+          const yRatio = (clientY - rect.top) / rect.height - 0.5;
+
+          // زوايا دوران متوازنة تعطي إحساساً ثلاثي الأبعاد واضحاً دون تشويه
+          const maxTilt = 18;
+          const rotateY = (xRatio * maxTilt * 2).toFixed(2);
+          const rotateX = (-yRatio * maxTilt * 2).toFixed(2);
+
+          card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+
+          // تحديث موضع الإضاءة التفاعلية داخل البطاقة
+          const mx = (((clientX - rect.left) / rect.width) * 100).toFixed(1);
+          const my = (((clientY - rect.top) / rect.height) * 100).toFixed(1);
+          if (spotlightLayer) {
+            spotlightLayer.style.setProperty('--mx', `${mx}%`);
+            spotlightLayer.style.setProperty('--my', `${my}%`);
+          }
+        } catch (err) {
+          console.error('خطأ أثناء حساب الميلان ثلاثي الأبعاد:', err);
+        }
+      }
+
+      /**
+       * إعادة البطاقة إلى وضعها الطبيعي بسلاسة عند خروج المؤشر أو انتهاء اللمس
+       */
+      function resetTilt() {
+        if (!card3d) return;
+        card3d.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        if (spotlightLayer) {
+          spotlightLayer.style.setProperty('--mx', '50%');
+          spotlightLayer.style.setProperty('--my', '35%');
+        }
+      }
+
+      // مستمعات حركة الماوس
+      if (card3d) {
+        card3d.addEventListener('mousemove', function (e) {
+          applyTiltFromPoint(e.clientX, e.clientY);
+        });
+
+        card3d.addEventListener('mouseleave', resetTilt);
+
+        // مستمعات اللمس للأجهزة اللوحية والهواتف
+        card3d.addEventListener(
+          'touchmove',
+          function (e) {
+            if (e.touches && e.touches.length > 0) {
+              applyTiltFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          },
+          { passive: true }
+        );
+
+        card3d.addEventListener('touchend', resetTilt);
+        card3d.addEventListener('touchcancel', resetTilt);
+      }
+
+      /**
+       * تشغيل انيميشن الانتقال عند الضغط على زر "يبدا" وفتح الصفحة الجديدة الفارغة
+       */
+      function handleStartClick() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        try {
+          // إخفاء الواجهة الأمامية بحركة ناعمة
+          frontView.classList.add('leaving');
+
+          // إظهار وتوسيع دائرة الانتقال الضوئية
+          transitionCurtain.classList.remove('fade-out');
+          transitionCurtain.classList.add('active');
+
+          // بعد اكتمال توسع الانيميشن، إظهار الصفحة الجديدة الفارغة وإخفاء الستار تدريجياً
+          setTimeout(function () {
+            frontView.style.display = 'none';
+            emptyNewPage.classList.add('visible');
+            transitionCurtain.classList.add('fade-out');
+
+            setTimeout(function () {
+              transitionCurtain.classList.remove('active', 'fade-out');
+              isTransitioning = false;
+            }, 480);
+          }, 680);
+        } catch (err) {
+          console.error('حدث خطأ أثناء الانتقال:', err);
+          emptyNewPage.classList.add('visible');
+          isTransitioning = false;
+        }
+      }
+
+      /**
+       * الرجوع للواجهة الأولى عند الضغط على زر الرجوع الصغير في الصفحة الجديدة
+       */
+      function handleBackClick() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        emptyNewPage.classList.remove('visible');
+        frontView.style.display = 'flex';
+
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            frontView.classList.remove('leaving');
+            isTransitioning = false;
+          });
+        });
+      }
+
+      if (startBtn) {
+        startBtn.addEventListener('click', handleStartClick);
+      }
+
+      if (backBtn) {
+        backBtn.addEventListener('click', handleBackClick);
+      }
+    })();
+  </script>
+</body>
+</html>
