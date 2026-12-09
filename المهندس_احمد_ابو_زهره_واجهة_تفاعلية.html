@@ -69,16 +69,16 @@
       0%, 100% {
         transform: translateY(0px) rotate(0deg);
         box-shadow:
-          0 6px 22px rgba(0, 0, 0, 0.35),
+          0 6px 12px rgba(0, 0, 0, 0.35),
           0 0 0 1px rgba(243, 198, 105, 0.28),
           0 0 18px rgba(243, 198, 105, 0.14);
       }
       50% {
         transform: translateY(-3px) rotate(-0.8deg);
         box-shadow:
-          0 10px 28px rgba(0, 0, 0, 0.45),
+          0 10px 18px rgba(0, 0, 0, 0.45),
           0 0 0 1px rgba(243, 198, 105, 0.55),
-          0 0 26px rgba(243, 198, 105, 0.28);
+          0 0 16px rgba(243, 198, 105, 0.28);
       }
     }
 
@@ -133,8 +133,8 @@
 
     /* حاوية المنظور ثلاثي الأبعاد للبطاقة/الصورة */
     .stage-3d-wrapper {
-      perspective: 1200px;
-      -webkit-perspective: 1200px;
+      perspective: 10000px;
+      -webkit-perspective: 10000px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -265,16 +265,16 @@
     .sheen-layer {
       position: absolute;
       inset: 0;
-      width: 55%;
-      height: 100%;
+      width: 40%;
+      height: 55%;
       background: linear-gradient(
-        90deg,
+      20deg,
         transparent,
         rgba(255, 244, 214, 0.28),
         transparent
       );
       pointer-events: none;
-      animation: sheenSweep 5.2s ease-in-out infinite;
+      animation: sheenSweep 100s ease-in-out infinite;
     }
 
     /* إضاءة تتبع حركة المؤشر/اللمس داخل البطاقة */
@@ -283,9 +283,9 @@
       inset: 0;
       border-radius: 1.65rem;
       background: radial-gradient(
-        circle at var(--mx, 50%) var(--my, 35%),
+        circle at var(--mx, 60%) var(--my, 45%),
         rgba(255, 236, 188, 0.26),
-        transparent 58%
+        transparent 65%
       );
       mix-blend-mode: screen;
       pointer-events: none;
@@ -307,7 +307,7 @@
     @keyframes btnPulseRing {
       0% {
         box-shadow:
-          0 12px 28px rgba(212, 140, 42, 0.35),
+          0 18px 32px rgba(212, 140, 42, 0.35),
           0 0 0 0 rgba(243, 198, 105, 0.45);
       }
       70% {
